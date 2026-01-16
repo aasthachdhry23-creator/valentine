@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Drama</title>
+
+<style>
+    body {
+        background-color: #ffdab9;
+        color: #483c32;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px 15px;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 1.1rem;
+    }
+
+    button {
+        background-color: #ffa07a;
+        color: #483c32;
+        border: none;
+        padding: 14px 28px;
+        font-size: 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        margin-top: 20px;
+        width: 80%;
+        max-width: 300px;
+    }
+
+    #no {
+        position: absolute;
+    }
+
+    /* HEART RAIN */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 24px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="content">
+    <h1>Will you be my Valentine tingu? 💘</h1>
+    <p id="countdownText">You have <b>5</b> seconds to click YES 😈</p>
+
+    <button onclick="page2()">YES 💖</button>
+    <button id="no" onmouseover="moveNo()">NO 🙄</button>
+</div>
+
+<script>
+/* COUNTDOWN */
+let timeLeft = 5;
+let timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("countdownText").innerHTML =
+        "You have <b>" + timeLeft + "</b> seconds to click YES 😈";
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+        document.getElementById("countdownText").innerHTML =
+            "Too late. I clicked YES for you 😌";
+        setTimeout(page2, 1200);
+    }
+}, 1000);
+
+/* NO BUTTON RUNS */
+function moveNo() {
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 80);
+    document.getElementById("no").style.left = x + "px";
+    document.getElementById("no").style.top = y + "px";
+}
+
+/* PAGES */
+function page2() {
+    document.getElementById("content").innerHTML = `
+        <h1>hmmm… you sure? 👀</h1>
+        <button onclick="page3()">YES</button>
+    `;
+}
+
+function page3() {
+    document.getElementById("content").innerHTML = `
+        <h1>you sure you dont have plans with your other girlfriends kalue? 🤨</h1>
+        <button onclick="page4()">YES</button>
+    `;
+}
+
+function page4() {
+    document.getElementById("content").innerHTML = `
+        <h1>DONE HAI FIR LAADLE 😤💅</h1>
+        <button onclick="page5()">CLICK ME FAT BTCH</button>
+    `;
+}
+
+function page5() {
+    document.getElementById("content").innerHTML = `
+        <h1>
+            you hate me you didnt ask me to be your valentine,<br>
+            you hate me and u dont like me 😔
+        </h1>
+        <button onclick="page6()">FIRSE CLICK KR MANDAWLI KE KALUE</button>
+    `;
+}
+
+function page6() {
+    document.getElementById("content").innerHTML = `
+        <h1>okay but i love you chummis 😘💖</h1>
+    `;
+    startHearts();
+}
+
+/* HEARTS */
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
